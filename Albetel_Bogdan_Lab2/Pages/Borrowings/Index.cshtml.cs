@@ -1,0 +1,2 @@
+using Albetel_Bogdan_Lab2.Data; using Albetel_Bogdan_Lab2.Models; using Microsoft.AspNetCore.Mvc.RazorPages; using Microsoft.EntityFrameworkCore;
+namespace Albetel_Bogdan_Lab2.Pages.Borrowings; public class IndexModel(Albetel_Bogdan_Lab2Context db):PageModel { public List<Borrowing> Items {get;set;}=[]; public async Task OnGetAsync()=>Items=await db.Borrowing.Include(x=>x.Member).Include(x=>x.Book).ThenInclude(x=>x!.Author).OrderBy(x=>x.ReturnDate).ToListAsync(); }

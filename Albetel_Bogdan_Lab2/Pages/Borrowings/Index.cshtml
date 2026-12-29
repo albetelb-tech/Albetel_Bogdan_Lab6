@@ -1,0 +1,5 @@
+@page
+@model IndexModel
+<h1>Borrowings</h1><p><a asp-page="Create">Create New</a></p>
+<table class="table"><tr><th>Member</th><th>Book</th><th>Author</th><th>Return date</th><th></th></tr>
+@foreach (var x in Model.Items) { <tr><td>@x.Member?.FullName</td><td>@x.Book?.Title</td><td>@x.Book?.Author?.FullName</td><td>@x.ReturnDate.ToString("yyyy-MM-dd")</td><td><a asp-page="Edit" asp-route-id="@x.ID">Edit</a> | <a asp-page="Details" asp-route-id="@x.ID">Details</a> | <a asp-page="Delete" asp-route-id="@x.ID">Delete</a></td></tr> }</table>

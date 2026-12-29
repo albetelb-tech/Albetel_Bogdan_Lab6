@@ -1,0 +1,2 @@
+using Albetel_Bogdan_Lab2.Data; using Albetel_Bogdan_Lab2.Models; using Microsoft.AspNetCore.Mvc; using Microsoft.AspNetCore.Mvc.RazorPages;
+namespace Albetel_Bogdan_Lab2.Pages.Members; public class CreateModel(Albetel_Bogdan_Lab2Context db):PageModel { [BindProperty] public Member Item {get;set;}=new(); public async Task<IActionResult> OnPostAsync(){if(!ModelState.IsValid)return Page();db.Member.Add(Item);await db.SaveChangesAsync();return RedirectToPage("Index");} }

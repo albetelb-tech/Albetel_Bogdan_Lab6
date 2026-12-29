@@ -1,0 +1,2 @@
+using Albetel_Bogdan_Lab2.Data; using Albetel_Bogdan_Lab2.Models; using Microsoft.AspNetCore.Mvc; using Microsoft.AspNetCore.Mvc.RazorPages; using Microsoft.EntityFrameworkCore;
+namespace Albetel_Bogdan_Lab2.Pages.Members; public class DetailsModel(Albetel_Bogdan_Lab2Context db):PageModel { public Member Item {get;set;}=null!; public async Task<IActionResult> OnGetAsync(int id){Item=await db.Member.FindAsync(id);return Item==null?NotFound():Page();} }
