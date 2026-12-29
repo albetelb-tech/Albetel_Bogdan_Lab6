@@ -2,11 +2,13 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.AspNetCore.Authorization;
 using Albetel_Bogdan_Lab2.Data;
 using Albetel_Bogdan_Lab2.Models;
 
 namespace Albetel_Bogdan_Lab2.Pages.Books;
 
+[Authorize(Roles = "Admin")]
 public class CreateModel(Albetel_Bogdan_Lab2Context db) : BookCategoriesPageModel(db)
 {
     [BindProperty]
