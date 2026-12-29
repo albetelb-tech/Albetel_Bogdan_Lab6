@@ -1,4 +1,4 @@
-# Laboratorul 4 – Catalog de cărți
+# Laboratorul 5 – Împrumuturi și autentificare
 
 Aplicație ASP.NET Core Razor Pages cu Entity Framework Core Code First și SQL Server Express LocalDB.
 Oferă operații de adăugare, afișare, modificare și ștergere pentru cărți, autori și edituri.
@@ -7,7 +7,9 @@ Migrațiile creează schema și adaugă trei edituri și trei cărți demonstrat
 
 În **Categories** poți administra categoriile. În formularele **Create** și **Edit** ale unei cărți poți bifa mai multe categorii. Acestea apar în lista de cărți și pe pagina **Details**.
 
-## Laboratorul 4
+## Laboratorul 5
+
+Aplicația extinde catalogul cu membri ai bibliotecii și împrumuturi. În **Borrowings**, listele afișează numele membrului și detaliile cărții, inclusiv autorul. Formularele **Create** și **Edit** folosesc aceleași valori descriptive în listele derulante. Aplicația include înregistrare și autentificare cu ASP.NET Core Identity. Membrii se gestionează din pagina **Members**.
 
 - În **Books**, caută după titlu sau numele autorului. Apasă pe titlul coloanelor **Book Title** și **Author** pentru a schimba ordinea.
 - În **Publishers** și **Categories**, folosește **Select** pentru a vedea cărțile asociate, cu titlurile și autorii lor.
